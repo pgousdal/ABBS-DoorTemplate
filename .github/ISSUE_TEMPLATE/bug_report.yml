@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible problem with the reusable ABBS door template
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the reusable template. Minimize and sanitize logs before submitting them. Do not paste passwords, private messages, real caller databases, authentication secrets, or private user information.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What problem did you encounter?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reliable sequence that demonstrates the problem.
+      placeholder: |
+        1. Configure ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant AmigaOS, ABBS or ABBS for All, and ARexx versions; emulator or real hardware; and remote client details when applicable.
+    validations:
+      required: true
+  - type: dropdown
+    id: validation_layer
+    attributes:
+      label: Validation layer
+      description: Where was the problem observed? Select the furthest relevant layer.
+      options:
+        - Host-side make check / CI
+        - AmigaOS Shell
+        - Local ABBS node
+        - Remote Telnet caller
+        - Aminet packaging
+        - Not yet determined
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output or log
+      description: Paste only the minimal sanitized output needed to understand the problem.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add anything else that may help reproduce or diagnose the problem.

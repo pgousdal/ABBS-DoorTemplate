@@ -1,0 +1,55 @@
+name: Feature request
+description: Propose a reusable improvement for ABBS doors in general
+title: "[Feature]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository provides a reusable baseline. Application-specific features normally belong in repositories created from this template.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What recurring problem for ABBS door projects should be solved?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Is this useful to ABBS doors in general, or only to one specific door?
+      options:
+        - Useful to ABBS doors in general
+        - Useful only to one specific door
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed reusable improvement
+      description: Describe the smallest generic change that would address the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: template_fit
+    attributes:
+      label: Why it belongs in the template
+      description: Explain how multiple derived ABBS doors would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What other approaches or derived-project solutions did you consider?
+  - type: textarea
+    id: runtime
+    attributes:
+      label: ABBS/runtime implications
+      description: Note effects on A-type integration, inherited host handling, AmigaOS, local ABBS, remote Telnet, or packaging validation.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add examples or references that clarify the reusable need.

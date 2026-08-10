@@ -1,5 +1,7 @@
 # ABBS Door Template
 
+[![validate](https://github.com/pgousdal/ABBS-DoorTemplate/actions/workflows/validate.yml/badge.svg)](https://github.com/pgousdal/ABBS-DoorTemplate/actions/workflows/validate.yml)
+
 A GitHub template for building small **A-type ARexx doors for ABBS / ABBS for
 All on classic AmigaOS**.
 
@@ -82,6 +84,12 @@ See `docs/TEMPLATE-CHECKLIST.md`.
 
 Host CI is not AmigaOS/ABBS runtime validation. A derived project must perform
 its own Shell, local ABBS and remote Telnet validation.
+
+## Contributing
+
+Reusable template improvements are welcome; door-specific functionality belongs
+in repositories created from this template. See `CONTRIBUTING.md` for the
+contribution guide and `AGENTS.md` for the permanent ABBS design contract.
 
 ## License
 
