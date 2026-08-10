@@ -15,7 +15,7 @@ Callers-specific logic.
 - native ABBS A-type ARexx integration
 - Shell-mode smoke-test path
 - 80-column-safe baseline output
-- immediate exit on nonzero ABBS host RC
+- conservative ABBS host RC handling
 - per-node `NodeXConfig` / `NodeXMenu` documentation
 - host-side source checks
 - GitHub Actions CI
@@ -54,8 +54,15 @@ Outside ABBS it uses `SAY` for Shell testing.
 Do not add a hard-coded `ADDRESS` statement to the normal A-type path without
 evidence that your door requires it.
 
-Any nonzero ABBS host RC is treated as terminal. Exit immediately rather than
-issuing more host calls after carrier loss or another host error.
+Nonzero ABBS host RC values are terminal by default. A derived door may handle
+an exact nonzero RC locally only when official documentation for that specific
+command defines it as a normal informational result. Unknown nonzero RC values,
+carrier loss, and transport-style failures remain terminal, with no later host
+calls. See `AGENTS.md` for the authoritative rule.
+
+The baseline `WRITETEXT` / `OUTIMAGE` path continues to exit on every nonzero
+RC unless official documentation for those exact calls establishes otherwise.
+It does not retry or continue output after carrier loss.
 
 ## Commands
 

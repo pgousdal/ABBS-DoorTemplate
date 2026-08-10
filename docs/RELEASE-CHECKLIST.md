@@ -28,6 +28,8 @@
 - [ ] formatting verified
 - [ ] clean return to ABBS
 - [ ] ABBS remains stable
+- [ ] command-specific informational RC handling has documented evidence
+- [ ] unknown nonzero RC values terminate without later host calls
 
 ## remote Telnet
 
@@ -50,4 +52,5 @@
 
 - [ ] version updated consistently
 - [ ] runtime claims are evidence-based
+- [ ] each accepted nonzero RC records command, RC, meaning, and source
 - [ ] tag/release assets match validated artifacts

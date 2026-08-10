@@ -7,7 +7,16 @@
 - Do not add `ADDRESS` merely out of habit.
 - Detect door mode from `ADDRESS()` and retain Shell mode where practical.
 - Use documented/observed ABBS host calls.
-- Treat every nonzero ABBS host RC as terminal; exit immediately.
+- ABBS Host RC Handling:
+  - RC 0 is normal success.
+  - Nonzero RC is terminal by default.
+  - Exception: if official ABBS documentation for a specific command explicitly
+    defines a particular nonzero RC as a normal informational result, that exact
+    RC may be handled locally and deliberately.
+  - Do not generalize one command's informational RC to other commands.
+  - Unknown nonzero RC values remain terminal.
+  - Carrier-loss or transport-style failures remain terminal immediately.
+  - After a terminal host failure, issue no further ABBS host calls.
 - Do not hard-code node numbers unless the feature requires one.
 - `NodeXConfig` and `NodeXMenu` are per-node.
 - Never hard-code a universal door menu ordinal.

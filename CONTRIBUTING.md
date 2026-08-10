@@ -18,7 +18,14 @@ menus normally belong in a repository created from this template.
 Keep the baseline small, evidence-based, and useful to multiple ABBS doors. The
 A-type ARexx model is the baseline: inherit the active node host detected through
 `ADDRESS()` and do not introduce a hard-coded `ADDRESS` statement without
-evidence. Stop issuing ABBS host calls after any nonzero host RC.
+evidence. Treat nonzero ABBS host RC values as terminal by default, and stop all
+host calls after a terminal failure. `AGENTS.md` contains the authoritative RC
+handling rule.
+
+Before treating a nonzero RC as a normal informational result, a derived project
+must record the command, documented RC, documented meaning, and source/evidence.
+Prefer official ABBS documentation. Observation may justify investigation, but
+must not silently become a generic template rule.
 
 Do not hard-code node numbers or assume a universal menu ordinal. `NodeXConfig`
 and `NodeXMenu` are per-node. Keep baseline caller-facing output safe for 80
