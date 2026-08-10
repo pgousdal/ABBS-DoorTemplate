@@ -1,0 +1,5 @@
+dist/
+*.lha
+*.LHA
+*~
+.DS_Store

@@ -1,0 +1,22 @@
+Short:        REPLACE-ME short ABBS door description
+Uploader:     REPLACE-ME <YOUR EMAIL>
+Author:       YOUR NAME
+Type:         @AMINET_TYPE@
+Version:      @VERSION@
+Architecture: generic
+Requires:     ABBS / ABBS for All, AmigaOS 3.1+, ARexx
+
+@PACKAGE@ is an A-type ARexx door for ABBS / ABBS for All.
+
+Replace this paragraph with the actual door description before submission.
+
+Installation
+------------
+
+Copy @DOOR_FILE@ to ABBS:Doors/@DOOR_FILE@ and add an A-type entry to each
+node's existing NodeXConfig plus the matching ordinal in NodeXMenu.
+
+License
+-------
+
+MIT. See LICENSE in the archive.

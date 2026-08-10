@@ -1,0 +1,19 @@
+Installation
+============
+
+1. Copy the door to the shared ABBS door directory:
+
+   copy DoorName.abbs ABBS:Doors/DoorName.abbs
+
+2. For every node that should offer the door, append an A-type entry to that
+   node's existing ABBS:Doors/NodeXConfig.
+
+   A    ABBS:Doors/DoorName.abbs    ; Door Name
+
+3. Count valid A/P/S config lines from the top. The new entry's ordinal is the
+   menu selection number.
+
+4. Add the same ordinal to that node's existing NodeXMenu.
+
+Never assume one ordinal works for every node or installation. Do not replace
+existing NodeXConfig or NodeXMenu files.

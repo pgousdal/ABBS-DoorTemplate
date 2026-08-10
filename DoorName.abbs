@@ -1,0 +1,38 @@
+/* ABBS Door Template 0.1.0
+ *
+ * Minimal A-type ARexx door for ABBS / ABBS for All.
+ *
+ * Register as an A-type entry in ABBS:Doors/NodeXConfig.
+ * ABBS starts it with the current "ABBS node #x port" as inherited host.
+ *
+ * Shell smoke test:
+ *   rx DoorName.abbs
+ */
+
+OPTIONS RESULTS
+
+currentHost = UPPER(ADDRESS())
+doorMode = LEFT(currentHost, 11) = 'ABBS NODE #'
+
+CALL PrintLine ''
+CALL PrintLine '========================================================='
+CALL PrintLine '                    ABBS DOOR TEMPLATE'
+CALL PrintLine '========================================================='
+CALL PrintLine ''
+CALL PrintLine ' Hello from an ABBS A-type ARexx door.'
+CALL PrintLine ''
+CALL PrintLine ' Replace this body with your door logic.'
+CALL PrintLine ''
+
+EXIT 0
+
+PrintLine:
+    PARSE ARG pText
+    IF doorMode THEN DO
+        WRITETEXT '"' || pText || '"'
+        IF RC ~= 0 THEN EXIT RC
+        OUTIMAGE
+        IF RC ~= 0 THEN EXIT RC
+    END
+    ELSE SAY pText
+RETURN
