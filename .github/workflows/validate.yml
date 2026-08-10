@@ -10,6 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install packaging dependencies
+        run: sudo apt-get install --yes jlha-utils lhasa
+
       - name: Validate shell syntax
         run: |
           sh -n scripts/config.sh
@@ -20,6 +23,9 @@ jobs:
 
       - name: Run host checks
         run: make check
+
+      - name: Validate Aminet package
+        run: make aminet-check
 
       - name: Repository hygiene
         run: |

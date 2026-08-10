@@ -82,8 +82,10 @@ See `docs/TEMPLATE-CHECKLIST.md`.
 
 ## Validation
 
-Host CI is not AmigaOS/ABBS runtime validation. A derived project must perform
-its own Shell, local ABBS and remote Telnet validation.
+Host CI runs the source checks and validates reproducible Aminet package
+construction with `make aminet-check`. It is not AmigaOS/ABBS runtime
+validation. A derived project must perform its own AmigaOS Shell, local ABBS
+and remote Telnet validation.
 
 ## Contributing
 
